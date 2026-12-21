@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Arch lead desk</title>
+<meta name="claude:search" content="Crystal Arch's lead database for interior design work, listing builders finishing projects, residential buildings being handed over and offices being leased in Pune and Mumbai. Each day it lists up to fifty leads to approach, tracks status and follow-ups, and holds a playbook of where to find more leads plus copyable pitch scripts. Works like a small CRM or sales pipeline tracker, with or without a Claude sign-in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#5a6070,#9aa1b0);--line:light-dark(#e3e5ea,#262b35);--card:light-dark(#fff,#161a22);--pr:light-dark(#0b4f8a,#0d3a64);--prs:light-dark(#e8f0f8,#132233);--ac:#c1121f;--acs:light-dark(#fbe9ea,#3a1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+h3{font-size:19px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{background:var(--pr);color:#fff;padding:28px 0 36px}
+.hero p{margin:6px 0 0;opacity:.85;max-width:62ch}
+.hero .mode{opacity:1;font-size:14px;background:rgba(255,255,255,.14);display:inline-block;padding:4px 10px;border-radius:4px;margin-top:10px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.figs div{font-size:14px;opacity:.85}.figs b{display:block;font-size:34px;line-height:1;opacity:1}
+.figs .hot b{color:#ffb3b8}
+.today{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:26px}
+.pick{background:#fff;color:#10131a;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+:root[data-theme=dark] .pick,:root:not([data-theme=light]) .pick{background:light-dark(#fff,#161a22);color:light-dark(#10131a,#e8eaef)}
+.pick .k{font-size:14px;color:var(--mute)}
+.pick h3{font-size:21px}
+.pick .why{margin:0}
+.pick dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.pick dt{color:var(--mute)}.pick dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.main{background:var(--ac);border-color:var(--ac);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.empty{background:rgba(255,255,255,.1);border-radius:6px;padding:20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:14px 12px;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--ac)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+section>.wrap>p.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+textarea{min-height:90px;width:100%}
+.filters input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.r{cursor:pointer}tr.r:hover td{background:var(--prs)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:var(--prs);white-space:nowrap}
+.tag.c{background:var(--acs)}
+.pri{font-weight:600}.pri.p5,.pri.p4{color:var(--ac)}
+.small{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 18px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+label.chk{flex-direction:row;align-items:center;gap:10px;min-height:44px}
+label.chk input{min-height:auto;width:20px;height:20px}
+.full{grid-column:1/-1}
+details.bk{margin-top:22px;border:1px solid var(--line);border-radius:6px;padding:4px 16px}
+details.bk summary{cursor:pointer;padding:10px 0;font-weight:600}
+details.bk textarea{min-height:120px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px}
+.src article{border-top:1px solid var(--line);padding:14px 0}
+.src h3 a{text-decoration-color:var(--ac)}
+.src p{margin:4px 0 0;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:0 0 26px;padding:0;list-style:none}
+.steps li{background:var(--prs);border-radius:6px;padding:14px 16px;font-size:15px}
+.steps b{display:block;font-size:17px}
+pre{background:var(--prs);padding:16px;border-radius:6px;white-space:pre-wrap;font:15px/1.55 Literata,Georgia,serif}
+.pitch{margin-bottom:22px}
+dialog{border:0;border-radius:8px;padding:0;width:min(760px,96vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,25,.55)}
+dialog .in{padding:22px}
+.log{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.log li{border-top:1px solid var(--line);padding:6px 0}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <p style="margin:0 0 6px;opacity:1;font-weight:600">Crystal Arch</p>
+    <h1>Today's leads to approach</h1>
+    <p id="sub">Interior design leads in Pune and Mumbai: builders finishing projects, homes being handed over and offices being leased. Every lead links to its source; anything the source does not confirm is marked Verify. Up to 50 picks a day, hottest first: follow-ups that are due, then untouched leads by priority.</p>
+    <p class="mode" id="modeNote" hidden></p>
+   </div>
+   <div class="figs">
+    <div class="hot"><b id="fDue">–</b>follow-ups due</div>
+    <div><b id="fNew">–</b>untouched leads</div>
+    <div><b id="fRun">–</b>in today's list</div>
+    <div><b id="fWon">–</b>won</div>
+   </div>
+  </div>
+  <div class="today" id="today"><div class="empty">Loading leads…</div></div>
+ </div>
+</header>
+
+<nav><div class="wrap">
+ <a href="#leads">All leads</a><a href="#add">Add a lead</a><a href="#sources">Where to find more</a><a href="#pitches">Pitch scripts</a>
+</div></nav>
+
+<section id="leads"><div class="wrap">
+ <h2>All leads</h2>
+ <p class="lead" id="leadsNote">Click a row to update status, log a visit or set the next follow-up date.</p>
+ <div class="filters">
+  <input id="q" type="search" placeholder="Search name, area, notes" aria-label="Search leads">
+  <select id="fCity" aria-label="City"><option value="">Pune + Mumbai</option><option>Pune</option><option>Mumbai</option></select>
+  <select id="fKind" aria-label="Type"><option value="">All types</option><option>Builder</option><option>Residential</option><option>Commercial</option><option>Redevelopment</option></select>
+  <select id="fStat" aria-label="Status"><option value="open">Open leads</option><option value="">All statuses</option></select>
+  <button id="csv" type="button">Copy as CSV</button>
+ </div>
+ <div class="scroll"><table class="stack" id="tbl">
+  <thead><tr><th>Lead</th><th>Type</th><th>Area</th><th>Why now</th><th>Priority</th><th>Status</th><th>Next</th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table></div>
+ <p class="small" id="count"></p>
+ <details class="bk" id="bk" hidden>
+  <summary>Backup and restore</summary>
+  <p class="small">Your updates are saved in this browser only. To move them to another phone or laptop, or to send them to a colleague, copy or download a backup here and restore it on the other device.</p>
+  <div class="row"><button type="button" id="bkCopy">Copy backup</button><button type="button" id="bkDown">Download backup file</button><label class="btn" style="flex-direction:row">Open backup file<input id="bkFile" type="file" accept=".json,application/json" style="display:none"></label></div>
+  <label style="margin-top:12px">Or paste a backup here<textarea id="bkText" placeholder="Paste backup text"></textarea></label>
+  <div class="row" style="margin:10px 0 14px"><button type="button" class="main" id="bkLoad">Restore from pasted backup</button><span class="small" id="bkMsg"></span></div>
+ </details>
+</div></section>
+
+<section id="add"><div class="wrap">
+ <h2>Add a lead</h2>
+ <p class="lead">Found something on a site visit, in the paper or on LinkedIn? Log it here and it joins the daily picks.</p>
+ <form id="addf">
+  <div class="grid2">
+   <label class="full">Name of building, project or company<input id="a_title" required placeholder="e.g. Tower C, Example Heights, Baner"></label>
+   <label>Type<select id="a_kind"><option>Builder</option><option>Residential</option><option>Commercial</option><option>Redevelopment</option></select></label>
+   <label>City<select id="a_city"><option>Pune</option><option>Mumbai</option></select></label>
+   <label>Area / locality<input id="a_area" placeholder="Kharadi"></label>
+   <label>Priority (5 = hottest)<select id="a_pri"><option>5</option><option>4</option><option selected>3</option><option>2</option><option>1</option></select></label>
+   <label class="full">Why now (the trigger)<input id="a_trigger" placeholder="OC received, keys handed over this month; 120 flats"></label>
+   <label>Size<input id="a_size" placeholder="120 flats / 20,000 sq ft"></label>
+   <label>Trigger date<input id="a_date" placeholder="Dec 2026"></label>
+   <label class="full">How to approach<input id="a_route" placeholder="Builder CRM office on site; ask for handover schedule"></label>
+   <label>Contact (name, phone, email)<input id="a_contact"></label>
+   <label>Source link<input id="a_url" type="url" placeholder="https://"></label>
+   <label class="chk"><input id="a_visit" type="checkbox" checked> Can be visited in person</label>
+   <label class="full">Notes<textarea id="a_notes"></textarea></label>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="main" type="submit">Save lead</button><span class="small" id="addMsg"></span></div>
+ </form>
+</div></section>
+
+<section id="sources"><div class="wrap">
+ <h2>Where to find more leads</h2>
+ <p class="lead">No single site lists "people who need interiors". Leads come from five triggers: a builder completes a project and needs show flats, lobbies and amenities done, a building gets its OC and hands over keys, a company signs or opens an office, a society is redeveloped, or a fresh flat is put up for rent or resale bare. This is the daily and weekly routine that keeps the list topped up.</p>
+ <ol class="steps">
+  <li><b>Daily, 15 min</b>News search for "Pune office lease sq ft", "GCC Pune opens", "Pune possession handover". Add every named company or project.</li>
+  <li><b>Weekly, 1 hr</b>MahaRERA project search, Pune district: projects with completion date in the next 90 days or with OC / Form 4 uploaded.</li>
+  <li><b>Weekly, on the road</b>Drive Hinjewadi Ph 3, Wakad–Punawale, Kharadi–Manjri, Baner–Mahalunge. Stop at towers with fresh paint and "possession" banners; meet the site CRM.</li>
+  <li><b>Monthly</b>Read the consultant office reports (Cushman, JLL, CBRE, Knight Frank) for named deals; check IGR stats for the hottest localities.</li>
+ </ol>
+ <div class="src" id="srcList"></div>
+ <p class="note">On IGR: its free search shows Index-II documents one property at a time behind a captcha, so it cannot be bulk-downloaded. Use it to confirm a sale once you have a building and flat, and reach owners through the society office, the builder's handover day or a notice-board flyer rather than cold visits to names pulled from registrations.</p>
+</div></section>
+
+<section id="pitches"><div class="wrap">
+ <h2>Pitch scripts</h2>
+ <p class="lead">Every lead card has a Copy pitch button that picks the right script and fills in the project and area. The signature below is added to every script; save it once with the BD person's name, phone and email.</p>
+ <div class="grid2" style="margin-bottom:22px"><label class="full">Signature on every pitch<textarea id="sig" style="min-height:110px">Crystal Arch
+Business Development</textarea></label><div class="row"><button class="main" type="button" id="sigSave">Save signature</button></div></div>
+ <div id="pitchList"></div>
+</div></section>
+
+<dialog id="dlg"><form method="dialog" class="in" id="edf">
+ <div class="row" style="justify-content:space-between"><h3 id="e_title"></h3><button value="close" type="submit" aria-label="Close">Close</button></div>
+ <p class="small" id="e_meta"></p>
+ <p id="e_trigger" style="margin:6px 0"></p>
+ <p class="small" id="e_route"></p>
+ <div class="grid2" style="margin-top:12px">
+  <label>Status<select id="e_status"></select></label>
+  <label>Priority<select id="e_pri"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+  <label>Next follow-up<input id="e_next" type="date"></label>
+  <label>Contact (name, phone, email)<input id="e_contact"></label>
+  <label class="full">Notes<textarea id="e_notes"></textarea></label>
+  <label class="full">Log a visit or call<input id="e_log" placeholder="Met site CRM, 40 flats handed over this month"></label>
+ </div>
+ <div class="row" style="margin-top:14px"><button class="main" type="button" id="e_save">Save</button><button type="button" id="e_pitch">Copy pitch</button><a id="e_url" class="btn" href="#" target="_blank" rel="noopener">Open source</a><span class="small" id="e_msg"></span></div>
+ <ul class="log" id="e_logs"></ul>
+</form></dialog>
+
+<div class="toast" id="toast"></div>
+
+<script id="seed" type="application/json">[{"added": "2026-12-21", "area": "Jambe, Hinjewadi", "city": "Pune", "contact": "", "date": "Oct–Dec 2026", "kind": "Builder", "log": [], "notes": "", "priority": 5, "route": "Kolte-Patil Life Republic sales & CRM office on site: pitch handover-day interior desk and show-unit upgrades. Then owners via the township's resident groups.", "size": "Row houses (large budgets per unit)", "status": "New", "title": "Kolte-Patil Life Republic 24K Espada (row houses)", "trigger": "Luxury row houses; developer's own site lists row-house possession October 2026, so owners are getting keys now. MahaRERA P52100051876.", "url": "https://www.koltepatil.com/life-republic/24kespada", "verify": "Listings disagree (Oct 2026 to Aug 2027). Check P52100051876 on MahaRERA.", "visit": true, "id": "b01"}, {"added": "2026-12-21", "area": "Hinjewadi", "city": "Pune", "contact": "", "date": "Nov–Dec 2026", "kind": "Builder", "log": [], "notes": "", "priority": 5, "route": "Godrej Properties site CRM / customer care: ask for handover schedule and permission for an interior desk; then the residents' WhatsApp group.", "size": "Large Godrej project, multiple towers", "status": "New", "title": "Godrej Woodsville", "trigger": "MahaRERA P52100046729; most listings give RERA possession November 2026, so handover is under way.", "url": "https://housiey.com/projects/godrej-woodsville", "verify": "Some listings say Dec 2026 or Mar 2026. Confirm on MahaRERA.", "visit": true, "id": "b02"}, {"added": "2026-12-21", "area": "Kharadi", "city": "Pune", "contact": "", "date": "Jun 2026 (overdue)", "kind": "Builder", "log": [], "notes": "", "priority": 4, "route": "Kolte-Patil site office in Kharadi: quote for lobby / amenity finishing and buyer interior desk.", "size": "", "status": "New", "title": "Kolte-Patil Aleria Block B", "trigger": "MahaRERA P52100053031, proposed possession 30 June 2026; flagged overdue, so handover is imminent or starting.", "url": "https://cityair.in/aleria-block-b-kharadi-pune-rera-project.html", "verify": "Check MahaRERA for OC / revised date.", "visit": true, "id": "b03"}, {"added": "2026-12-21", "area": "Hinjewadi", "city": "Pune", "contact": "", "date": "Jun 2026 onward", "kind": "Builder", "log": [], "notes": "", "priority": 4, "route": "Pride Purple sales office: quote for sample flats of the new phases, plus handover desk for Phase 2.", "size": "Multi-phase township", "status": "New", "title": "Pride Purple Park Titan (Phase 2 handing over; Phases 3–5 building)", "trigger": "Phase 2 (P52100031768) listed for June 2026 possession; Phase 3 June 2027, Phase 4 Mar 2028, Phase 5 2029. Phase 2 owners need interiors now; later phases need sample flats.", "url": "https://housiey.com/projects/pride-purple-park-titan", "verify": "Dates from listing sites, not MahaRERA.", "visit": true, "id": "b04"}, {"added": "2026-12-21", "area": "Punawale", "city": "Pune", "contact": "", "date": "Launched 2026", "kind": "Builder", "log": [], "notes": "", "priority": 3, "route": "Siddhashila sales office: quote for sample flat and sales gallery interiors.", "size": "", "status": "New", "title": "Siddhashila Eevva", "trigger": "New project, about 5% built (Apr 2026), RERA possession Dec 2030. Early-stage builders need sample flats and a sales lounge now.", "url": "https://housiey.com/projects/siddhashila-eevva", "verify": "", "visit": true, "id": "b05"}, {"added": "2026-12-21", "area": "Wakad", "city": "Pune", "contact": "", "date": "Selling now", "kind": "Builder", "log": [], "notes": "", "priority": 3, "route": "Same builder as Eevva: one meeting covers both projects.", "size": "", "status": "New", "title": "Siddhashila Treasure Troves", "trigger": "MahaRERA P52100052582, possession Dec 2030: still selling, so the builder needs sample flats, sales office and later amenity interiors.", "url": "https://www.nobroker.in/siddhashila-treasure-troves-wakad_pune-prjt-8a9f92838b0933fa018b09d36a487872", "verify": "", "visit": true, "id": "b06"}, {"added": "2026-12-21", "area": "Pune", "city": "Pune", "contact": "", "date": "Dec 2026", "kind": "Residential", "log": [], "notes": "", "priority": 4, "route": "Approach the residents' association / society committee with a fixed-price modular kitchen + wardrobe package; notice-board flyer.", "size": "436 flats", "status": "New", "title": "Pune Police Mega City housing", "trigger": "436 police families set to move into their own homes after 15 years of delays (report dated 12 Dec 2026). Budget-conscious, but 436 flats at once.", "url": "https://www.freepressjournal.in/pune/from-2009-proposal-to-2026-possession-how-pune-police-housing-project-battled-15-years-of-delays", "verify": "Exact location and handover date: read the article, then call the housing society.", "visit": true, "id": "r01"}, {"added": "2026-12-21", "area": "Wakad", "city": "Pune", "contact": "", "date": "2025–26", "kind": "Residential", "log": [], "notes": "", "priority": 3, "route": "Society office / facility manager; flyer and sample-design offer. Watch resale listings for new buyers.", "size": "622 flats", "status": "New", "title": "Kalpataru Exquisite", "trigger": "622 units in 4 towers; several wings listed ready to move, with resale listings active. New owners and buyers of resale flats need fit-outs.", "url": "https://dwello.in/view/kalpataru-exquisite-by-kalpataru-at-wakad_282dca57-5664-42d3-956b-d7644344a7b5", "verify": "Listings conflict on handover dates. RERA P52100023268.", "visit": true, "id": "r02"}, {"added": "2026-12-21", "area": "Manjri", "city": "Pune", "contact": "", "date": "Completed 2025", "kind": "Residential", "log": [], "notes": "", "priority": 3, "route": "Society / facility office; flyer; offer a free design consult day in the clubhouse.", "size": "", "status": "New", "title": "Godrej Boulevard", "trigger": "MahaRERA P52100024616 shown as completed (proposed completion Sep 2025); resale flats now trading. Owners still moving in.", "url": "https://www.aurumproptech.in/pulse/rera/maharashtra/pune/godrej-boulevard-P52100024616", "verify": "", "visit": true, "id": "r03"}, {"added": "2026-12-21", "area": "Hinjewadi Phase 1", "city": "Pune", "contact": "", "date": "Ready", "kind": "Residential", "log": [], "notes": "", "priority": 2, "route": "Society office; tie up with local brokers who sell resale flats there.", "size": "", "status": "New", "title": "Godrej 24", "trigger": "MahaRERA P52100001005, ready to move; active resale market means a steady trickle of new owners.", "url": "https://www.aurumproptech.in/pulse/rera/maharashtra/pune/godrej-24-P52100001005", "verify": "", "visit": true, "id": "r04"}, {"added": "2026-12-21", "area": "Kolshet, Thane", "city": "Mumbai", "contact": "", "date": "Dec 2026", "kind": "Builder", "log": [], "notes": "", "priority": 4, "route": "Runwal site CRM: handover interior desk; then residents.", "size": "", "status": "New", "title": "Runwal Lands End", "trigger": "Listed with RERA possession December 2026 (target June 2026), so handover is due now.", "url": "https://housiey.com/blogs/what-are-the-possession-dates-for-top-ongoing-projects-in-thane", "verify": "Listing-site date; confirm on MahaRERA.", "visit": true, "id": "m01"}, {"added": "2026-12-21", "area": "Majiwada, Thane", "city": "Mumbai", "contact": "", "date": "Dec 2026", "kind": "Builder", "log": [], "notes": "", "priority": 4, "route": "Rustomjee site CRM: handover interior desk.", "size": "", "status": "New", "title": "Rustomjee La Familia", "trigger": "Listed with RERA possession December 2026 (target Dec 2025).", "url": "https://housiey.com/blogs/what-are-the-possession-dates-for-top-ongoing-projects-in-thane", "verify": "Listing-site date; confirm on MahaRERA.", "visit": true, "id": "m02"}, {"added": "2026-12-21", "area": "Kalher, Thane", "city": "Mumbai", "contact": "", "date": "Dec 2026 (proposed)", "kind": "Builder", "log": [], "notes": "", "priority": 3, "route": "Dosti site sales office.", "size": "", "status": "New", "title": "Dosti Greater Thane Phase 2 (first cluster)", "trigger": "First cluster (RERA P51700048333) proposed for December 2026.", "url": "https://dostigreaterthanee.in/dosti-greater-thane-phase-2-possession-date/", "verify": "Date described as proposed; source is a marketing site.", "visit": true, "id": "m03"}, {"added": "2026-12-21", "area": "Thane", "city": "Mumbai", "contact": "", "date": "2026", "kind": "Builder", "log": [], "notes": "", "priority": 3, "route": "Dynamix site office: lobby/amenity quote and handover desk.", "size": "High-rise tower", "status": "New", "title": "Dynamix Parkwoods D6 tower", "trigger": "Topped out and structurally complete; expected ready for possession in 2026.", "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Thane", "verify": "Handover date not confirmed.", "visit": true, "id": "m04"}, {"added": "2026-12-21", "area": "Pune", "city": "Pune", "contact": "", "date": "Mar 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 4, "route": "IndiQube projects / procurement team: apply for the interior vendor panel.", "size": "1,140 seats", "status": "New", "title": "IndiQube (1,140-seat GCC deal at IndiQube Orchid)", "trigger": "IndiQube signed a ₹54 crore, 5-year deal for 1,140 seats with a GCC client in Pune. Flex operators outsource fit-outs.", "url": "https://www.business-standard.com/companies/news/indiqube-signs-rs-54-crore-deal-for-1140-seats-in-pune-with-gcc-client-126032000713_1.html", "verify": "Deal is about 9 months old; ask what is in their 2027 Pune pipeline.", "visit": true, "id": "c01"}, {"added": "2026-12-21", "area": "Pune", "city": "Pune", "contact": "", "date": "Announced Nov 2025", "kind": "Commercial", "log": [], "notes": "", "priority": 4, "route": "LinkedIn: DAMAC India admin, facilities or GCC head.", "size": "", "status": "New", "title": "DAMAC Group – second India GCC hub", "trigger": "Announced plans for a second India GCC hub in Pune (Nov 2025). No opening reported yet, so the fit-out may still be ahead.", "url": "https://flexiple.com/gcc/pune", "verify": "Not confirmed opened. Check news / LinkedIn for site and status.", "visit": false, "id": "c02"}, {"added": "2026-12-21", "area": "BKC", "city": "Mumbai", "contact": "", "date": "Dec 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 4, "route": "Sumitomo / leasing consultants: ask to be on the recommended fit-out contractor list for tenants.", "size": "5.7 lakh sq ft", "status": "New", "title": "Sumitomo BKC 1", "trigger": "5.7 lakh sq ft of new office space formally launched December 2026; every incoming tenant needs a fit-out.", "url": "https://www.ghar.tv/blog/sumitomo-boosts-mumbai-office-leasing-with-bkc-1-50000-crore-investment-plan/artid9512", "verify": "", "visit": true, "id": "c03"}, {"added": "2026-12-21", "area": "Phoenix Fountainhead", "city": "Pune", "contact": "", "date": "Jul 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 3, "route": "TVH India admin / facilities head; pitch for the next floor.", "size": "400 seats", "status": "New", "title": "TVH Global Capability Centre", "trigger": "Added a floor (+150 seats, 400 total) in July 2026 'for mid-term growth', so more expansion is likely.", "url": "https://constructiontimes.co.in/TVH-expands-Pune-Global-Capability-Centre-with-new-office-floor", "verify": "", "visit": true, "id": "c04"}, {"added": "2026-12-21", "area": "Pune", "city": "Pune", "contact": "", "date": "Jun 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 3, "route": "Generac India facilities lead: expansion fit-out, maintenance and refresh work.", "size": "21,494 sq ft", "status": "New", "title": "Generac Business & Technology Centre", "trigger": "First India GCC: 21,494 sq ft for 150+ staff, with provisions for future expansion (Jun 2026).", "url": "https://www.constructionworld.in/latest-construction-news/real-estate-news/generac-opens-first-india-gcc-in-pune/92945", "verify": "", "visit": true, "id": "c05"}, {"added": "2026-12-21", "area": "Pune", "city": "Pune", "contact": "", "date": "Sep 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 3, "route": "Workplace / facilities head via LinkedIn.", "size": "67,000 sq ft", "status": "New", "title": "The Magnum Ice Cream Company GCC", "trigger": "Opened a 67,000 sq ft GCC (Sep 2026). Large new centres add breakout, pantry and meeting-room work in year one.", "url": "https://news.magnumicecream.com/the-magnum-ice-cream-company-inaugurates-new-global-capability-centre-in-pune/", "verify": "", "visit": true, "id": "c06"}, {"added": "2026-12-21", "area": "Pune", "city": "Pune", "contact": "", "date": "Nov 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 3, "route": "GEA India facilities: future expansion and the fit-out of vacated sites.", "size": "120 seats", "status": "New", "title": "GEA Group GCC (expanded)", "trigger": "Inaugurated 23 Nov 2026: 120 seats, consolidating six earlier sites, with room to scale.", "url": "https://ssfglobal.in/industry_action/gea-group-inaugurates-expanded-120-seat-global-capability-centre-in-pune-to-support-global-operations/", "verify": "", "visit": true, "id": "c07"}, {"added": "2026-12-21", "area": "Pune", "city": "Pune", "contact": "", "date": "Sep 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 2, "route": "Admin / office manager.", "size": "120 seats", "status": "New", "title": "ESP Global Services", "trigger": "Opened a new 120-seat office in Pune (Sep 2026).", "url": "https://punegcc.com/esp-global-services-opens-new-120-seat-office-in-pune-strengthening-its-global-it-support-operations/", "verify": "", "visit": true, "id": "c08"}, {"added": "2026-12-21", "area": "Pune", "city": "Pune", "contact": "", "date": "Jul 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 2, "route": "Facilities / admin head.", "size": "", "status": "New", "title": "Liebherr CMCtec India", "trigger": "New Pune corporate office serving as a GCC hub (Jul 2026).", "url": "https://magicwandmedia.in/news/liebherr-cmctec-india-expands-gcc-capabilities-with-new-pune-office", "verify": "", "visit": true, "id": "c09"}, {"added": "2026-12-21", "area": "Pune", "city": "Pune", "contact": "", "date": "May 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 2, "route": "Facilities / admin head.", "size": "", "status": "New", "title": "Calderys GCC", "trigger": "Opened a Pune GCC for international finance operations (May 2026).", "url": "https://www.bwpeople.in/article/calderys-opens-pune-gcc-to-strengthen-global-operations-and-talent-capabilities-607496", "verify": "", "visit": true, "id": "c10"}, {"added": "2026-12-21", "area": "Kharadi", "city": "Pune", "contact": "", "date": "Ongoing", "kind": "Commercial", "log": [], "notes": "", "priority": 3, "route": "WeWork India projects / vendor onboarding.", "size": "55,000 sq ft", "status": "New", "title": "WeWork India – World Trade Centre Pune", "trigger": "Runs a 55,000 sq ft centre at WTC Pune; flex operators refit floors for each new enterprise client.", "url": "https://en.wikipedia.org/wiki/World_Trade_Centre_Pune", "verify": "", "visit": true, "id": "c11"}, {"added": "2026-12-21", "area": "BKC", "city": "Mumbai", "contact": "", "date": "Oct 2026", "kind": "Commercial", "log": [], "notes": "", "priority": 2, "route": "Workplace / facilities team.", "size": "35,520 sq ft", "status": "New", "title": "McKinsey – Maker Maxity, BKC", "trigger": "Renewed 35,520 sq ft for 10 years from Oct 2026; long renewals often come with a refurbishment.", "url": "https://realtyaggregator.com/mckinsey-signs-10-year-bkc-office-deal-in-mumbai/", "verify": "", "visit": false, "id": "c12"}]</script>
+<script>
+{
+const STAT=['New','Contacted','Meeting set','Proposal sent','Follow-up','Won','Lost','Not a fit'];
+const CLOSED=['Won','Lost','Not a fit'];
+const SRC=[
+ ['MahaRERA project search','https://maharera.maharashtra.gov.in/','Filter Pune / Mumbai Suburban / Thane. Look for projects whose proposed completion falls in the next 90 days, or that have uploaded an OC or Form 4. Those buildings are about to hand over keys. Weekly.'],
+ ['IGR Maharashtra e-Search','https://igrmaharashtra.gov.in/','Free Index-II search by district, village and year. Confirms sales and leases one document at a time (captcha). Monthly stats show which localities are registering most. Use to verify, not to mine.'],
+ ['PMC and PCMC building permissions','https://www.pmc.gov.in/','Completion and occupancy certificates for Pune city and Pimpri-Chinchwad. Newly certified buildings are handover candidates.'],
+ ['99acres, MagicBricks, Housing.com, Square Yards','https://www.99acres.com/ready-to-move-flats-apartments-in-pune-ffid','Filter "ready to move", newest first, possession this year. Note the project, then visit its site office. Bare-shell resale and rental listings are owners who may want a fit-out.'],
+ ['NoBroker','https://www.nobroker.in/','Owner-posted rentals of new, unfurnished flats in Hinjewadi, Wakad, Kharadi. Owners preparing to rent often furnish first.'],
+ ['Paid registration data: Propstack, Zapkey, CRE Matrix','https://www.google.com/search?q=Propstack+Zapkey+CRE+Matrix+Pune+transaction+data','Platforms that turn IGR documents into transaction lists with buyer and tenant names. Propstack is likely the strongest for Pune buyers, Zapkey historically for Mumbai, CRE Matrix for office leases. Ask each for a free Pune trial and test them on one building you know before paying. PropEquity, Liases Foras and Anarock give project-level data, not names.'],
+ ['Office deal news','https://www.google.com/search?q=Pune+office+lease+sq+ft&tbm=nws','ET Realty, Business Standard, Moneycontrol, Construction World, Hindustan Times Pune. Search "leases sq ft Pune", "GCC Pune opens", "new office Pune". Daily.'],
+ ['Pune GCC news','https://punegcc.com/','Global capability centres opening or expanding in Pune. Announced-but-not-yet-opened centres are the hottest commercial leads.'],
+ ['Consultant market reports','https://www.cushmanwakefield.com/en/india/insights','Cushman & Wakefield, JLL, CBRE, Knight Frank, Colliers quarterly Pune and Mumbai office reports list the biggest deals by tenant.'],
+ ['Flexible workspace operators','https://www.google.com/search?q=WeWork+IndiQube+Smartworks+Awfis+new+centre+Pune','WeWork India, IndiQube, Smartworks, Awfis and Table Space fit out new floors every quarter and use outside interior vendors. Get on their vendor panel.'],
+ ['LinkedIn','https://www.linkedin.com/search/results/content/?keywords=new%20office%20Pune','Posts announcing "new office in Pune" and people titled Facilities, Admin or Workplace head at newly announced centres. Message them before the fit-out tender.'],
+ ['Builders\' CRM teams','https://www.google.com/search?q=Pune+builder+possession+handover+2027','Kolte-Patil, Godrej, Pride Purple, VTP, Gera, Kumar, Rohan, Panchshil, Sobha. Offer an interior desk or package for their handover day; one tie-up yields dozens of flats.'],
+ ['Society redevelopment','https://www.google.com/search?q=Pune+society+redevelopment+possession','Kothrud, Erandwane, Prabhat Road, Shivajinagar. Members get new flats together; approach the society committee once a date is set.']
+];
+const PITCH=[
+ ['Builder project head (show flats, lobby, amenities)',{project:'your project',area:'Pune'},`Dear Sir/Madam,
+
+We are Crystal Arch, an interior design and execution firm based in Pune. We understand {project} in {area} is nearing completion, and we would like to quote for the finishing work your sales and handover teams need: sample flats, entrance lobbies, clubhouse and amenity interiors, and the site sales office.
+
+We can also offer your buyers a ready interior package at handover, which helps your team close sales.
+
+Could we visit the site this week and share a quotation?
+
+{sig}`],
+ ['Builder or site CRM (handover desk for buyers)',{project:'your project',area:'Pune'},`Dear Sir/Madam,
+
+We are Crystal Arch, an interior design and execution firm based in Pune. We understand {project} in {area} is handing over possession to its owners.
+
+We would like to offer your buyers a handover interior desk: free site measurement, fixed-price packages for modular kitchens, wardrobes and full homes, and work that starts the week they get their keys. There is no cost to you, and it adds to your buyers' experience.
+
+Could we meet at the site office this week for 15 minutes?
+
+{sig}`],
+ ['Society committee or notice-board note',{project:'your new home',area:'Pune'},`Moving into {project}? Get your home ready with Crystal Arch.
+
+Crystal Arch designs and builds complete interiors: modular kitchens, wardrobes, living rooms and full homes.
+Free site measurement and 3D design for residents this month.
+
+{sig}`],
+ ['Company facilities or admin head (office)',{project:'your company',area:'Pune'},`Dear Sir/Madam,
+
+Congratulations on {project}'s new office in {area}. We are Crystal Arch, a Pune firm that designs and builds office interiors, from layout and furniture to services and handover.
+
+We would welcome the chance to support your current fit-out or your next expansion. Could we visit the site or your office for a short walkthrough this week?
+
+{sig}`],
+ ['Workspace operator or developer (vendor panel)',{project:'your company',area:'Pune'},`Dear Sir/Madam,
+
+We are Crystal Arch, an interior design and fit-out firm based in Pune. We would like to be considered for {project}'s interior fit-out vendor panel for upcoming centres and tenant fit-outs in Pune and Mumbai.
+
+We would be glad to share our credentials, past work and rate card. Who is the best person to send these to?
+
+{sig}`]
+];
+let SIG='Crystal Arch\nBusiness Development';
+const fill=(i,l)=>{const [,dft,t]=PITCH[i];const p=l?(l.title||'').replace(/\s+[(–].*$/,'').trim():dft.project;return t.replace(/\{project\}/g,p||dft.project).replace(/\{area\}/g,l?(l.area||l.city||dft.area):dft.area).replace(/\{sig\}/g,SIG)};
+const pitchFor=l=>l.kind==='Builder'?0:l.kind==='Commercial'?(/indiqube|wework|smartworks|awfis|table ?space|sumitomo/i.test(l.title)?4:3):1;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=ymd(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+let SEED=[];try{SEED=JSON.parse($('seed').textContent)}catch(e){}
+let leads=[],db=null,cur=null,loaded=false,mode='wait';
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
+let skipped=[];try{const s=JSON.parse(ls.get('skip')||'{}');if(s.d===today)skipped=s.ids||[]}catch(e){}
+const saveSkip=()=>ls.set('skip',JSON.stringify({d:today,ids:skipped}));
+
+$('fStat').innerHTML+=STAT.map(s=>`<option>${s}</option>`).join('');
+$('e_status').innerHTML=STAT.map(s=>`<option>${s}</option>`).join('');
+$('srcList').innerHTML=SRC.map(([n,u,t])=>`<article><h3><a href="${u}" target="_blank" rel="noopener">${n}</a></h3><p>${t}</p></article>`).join('');
+const drawPitches=()=>{$('pitchList').innerHTML=PITCH.map(([n],i)=>`<div class="pitch"><div class="row" style="justify-content:space-between"><h3>${n}</h3><button type="button" data-copy="${i}">Copy</button></div><pre>${esc(fill(i))}</pre></div>`).join('')};drawPitches();
+
+const isOpen=l=>!CLOSED.includes(l.status||'New');
+const due=l=>isOpen(l)&&l.next&&l.next<=today&&(l.status||'New')!=='New';
+const score=l=>(+l.priority||3)*10+(due(l)?25:0)+(l.visit?5:0)+((l.status||'New')==='New'?4:0);
+function picks(){
+ return leads.filter(l=>isOpen(l)&&!skipped.includes(l.id)&&(due(l)||((l.status||'New')==='New'&&(!l.next||l.next<=today))))
+  .sort((a,b)=>score(b)-score(a)||String(a.added||'').localeCompare(String(b.added||''))).slice(0,50);
+}
+function renderToday(){
+ const p=picks(),el=$('today');
+ if(!loaded){return}
+ if(!p.length){el.innerHTML=`<div class="empty">No picks left for today. Add leads below or use the "Where to find more" routine.${skipped.length?' <button type="button" id="unskip">Bring back skipped</button>':''}</div>`;return}
+ el.innerHTML=p.map(l=>`<article class="pick">
+  <div class="k">${esc(l.kind)} · ${esc(l.area)}, ${esc(l.city)}${due(l)?' · <b style="color:var(--ac)">follow-up due</b>':''}</div>
+  <h3>${esc(l.title)}</h3>
+  <p class="why">${esc(l.trigger)}</p>${l.verify?`<p class="small" style="margin:0"><b style="color:var(--ac)">Verify:</b> ${esc(l.verify)}</p>`:''}
+  <dl><dt>Size</dt><dd>${esc(l.size||'—')}</dd><dt>When</dt><dd>${esc(l.date||'—')}</dd><dt>Approach</dt><dd>${esc(l.route||'—')}</dd>${l.contact?`<dt>Contact</dt><dd>${esc(l.contact)}</dd>`:''}</dl>
+  <div class="row"><button class="main" type="button" data-done="${esc(l.id)}">Mark contacted</button><button type="button" data-open="${esc(l.id)}">Details</button><button type="button" data-pitch="${esc(l.id)}">Copy pitch</button><button type="button" data-skip="${esc(l.id)}">Skip today</button>${safeUrl(l.url)?`<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Source</a>`:''}</div>
+ </article>`).join('');
+}
+function renderFigs(){
+ const open=leads.filter(isOpen),nw=open.filter(l=>(l.status||'New')==='New');
+ $('fDue').textContent=open.filter(due).length;
+ $('fNew').textContent=nw.length;
+ $('fRun').textContent=picks().length;
+ $('fWon').textContent=leads.filter(l=>l.status==='Won').length;
+}
+function filtered(){
+ const q=$('q').value.trim().toLowerCase(),c=$('fCity').value,k=$('fKind').value,s=$('fStat').value;
+ return leads.filter(l=>(!c||l.city===c)&&(!k||l.kind===k)&&(s==='open'?isOpen(l):!s||(l.status||'New')===s)&&(!q||[l.title,l.area,l.trigger,l.notes,l.contact,l.route].join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>score(b)-score(a));
+}
+function renderTable(){
+ const f=filtered();
+ $('rows').innerHTML=f.map(l=>`<tr class="r" data-open="${esc(l.id)}" tabindex="0"><td><b>${esc(l.title)}</b>${l.size?`<div class="small">${esc(l.size)}</div>`:''}</td><td><span class="tag ${l.kind==='Commercial'?'c':''}">${esc(l.kind)}</span></td><td>${esc(l.area)}, ${esc(l.city)}</td><td>${esc(l.trigger)}${l.verify?`<div class="small"><b style="color:var(--ac)">Verify:</b> ${esc(l.verify)}</div>`:''}</td><td class="pri p${esc(l.priority)}">${esc(l.priority)}</td><td>${esc(l.status||'New')}</td><td>${esc(l.next||'')}</td></tr>`).join('');
+ $('count').textContent=loaded?`${f.length} of ${leads.length} leads shown`:'';
+}
+function render(){renderFigs();renderToday();renderTable()}
+['q','fCity','fKind','fStat'].forEach(i=>$(i).addEventListener('input',renderTable));
+
+/* Local mode: no Claude sign-in. Leads start from the built-in list; changes are kept in this browser. */
+const LK='crystalarch-leads',SK='crystalarch-sig';
+const saveLocal=()=>{if(!ls.set(LK,JSON.stringify(leads)))toast('This browser is not saving changes (private mode?). Use Backup to keep them.')};
+function startLocal(){
+ if(mode==='db')return;
+ mode='local';
+ let saved=null;try{saved=JSON.parse(ls.get(LK)||'null')}catch(e){}
+ leads=Array.isArray(saved)?saved:SEED.map(x=>({...x}));
+ for(const s of SEED)if(!leads.some(l=>l.id===s.id))leads.push({...s});
+ const sg=ls.get(SK);if(sg){SIG=sg;$('sig').value=sg;drawPitches()}
+ $('modeNote').hidden=false;$('modeNote').textContent='Your updates are saved in this browser. Use Backup and restore under All leads to move them to another device.';
+ $('leadsNote').textContent='Click a row to update status, log a visit or set the next follow-up date. Changes are saved in this browser.';
+ $('bk').hidden=false;
+ let framed=true;try{framed=window.top!==window}catch(e){}
+ $('bkDown').hidden=framed;
+ loaded=true;render();
+}
+function startDb(){
+ mode='db';$('modeNote').hidden=true;$('bk').hidden=true;
+ $('leadsNote').textContent='Click a row to update status, log a visit or set the next follow-up date. Everyone the page is shared with sees the same list.';
+ db.doc('settings/sig').onSnapshot(s=>{const t=s.exists&&s.data().text;if(t){SIG=t;if(document.activeElement!==$('sig'))$('sig').value=t;drawPitches()}},()=>{});
+ db.collection('leads').onSnapshot(s=>{
+  loaded=true;
+  leads=s.docs.map(d=>({id:d.id,...d.data()}));
+  render();
+  if(cur&&$('dlg').open){cur=leads.find(x=>x.id===cur.id)||cur}
+ },err=>{if(!leads.length){mode='wait';startLocal()}});
+}
+async function patch(id,data,msg){
+ if(mode==='local'){const l=leads.find(x=>x.id===id);if(!l)return false;Object.assign(l,data);saveLocal();render();if(msg)toast(msg);return true}
+ if(!db){toast('Still loading, try again in a moment');return false}
+ try{await db.doc('leads/'+id).update(data);if(msg)toast(msg);return true}catch(e){toast('Could not save: '+(e.message||e));return false}
+}
+async function addLead(id,d){
+ if(mode==='local'){leads.push({id,...d});saveLocal();render();return}
+ if(!db)throw new Error('still loading');
+ await db.doc('leads/'+id).set(d);
+}
+
+$('e_pitch').addEventListener('click',async()=>{if(!cur)return;try{await navigator.clipboard.writeText(fill(pitchFor(cur),cur));toast('Pitch copied')}catch(x){toast('Copy blocked')}});
+$('sigSave').addEventListener('click',async()=>{const v=$('sig').value.trim();if(!v)return;
+ if(mode==='local'){SIG=v;ls.set(SK,v);drawPitches();toast('Signature saved in this browser');return}
+ if(!db){toast('Still loading, try again in a moment');return}
+ try{await db.doc('settings/sig').set({text:v});toast('Signature saved for everyone')}catch(x){toast('Could not save: '+(x.message||x))}});
+$('e_save').addEventListener('click',async()=>{
+ if(!cur)return;
+ const d={status:$('e_status').value,priority:+$('e_pri').value,next:$('e_next').value,contact:$('e_contact').value,notes:$('e_notes').value};
+ const t=$('e_log').value.trim();if(t)d.log=[...(cur.log||[]),{d:today,t}];
+ if(await patch(cur.id,d,'Saved'))$('dlg').close();
+});
+
+function openLead(id){
+ const l=leads.find(x=>x.id===id);if(!l)return;cur=l;
+ $('e_title').textContent=l.title;
+ $('e_meta').textContent=`${l.kind} · ${l.area}, ${l.city} · ${l.size||''} · ${l.date||''}`;
+ $('e_trigger').textContent=(l.trigger||'')+(l.verify?'  Verify: '+l.verify:'');
+ $('e_route').textContent=l.route?('Approach: '+l.route):'';
+ $('e_status').value=l.status||'New';$('e_pri').value=String(l.priority||3);
+ $('e_next').value=l.next||'';$('e_contact').value=l.contact||'';$('e_notes').value=l.notes||'';$('e_log').value='';$('e_msg').textContent='';
+ const u=safeUrl(l.url);$('e_url').style.display=u?'':'none';if(u)$('e_url').href=u;
+ $('e_logs').innerHTML=(l.log||[]).slice().reverse().map(x=>`<li><b>${esc(x.d)}</b> — ${esc(x.t)}</li>`).join('');
+ $('dlg').showModal();
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-open],[data-done],[data-skip],[data-copy],[data-pitch],#unskip');if(!b)return;
+ if(b.dataset.pitch){const l=leads.find(x=>x.id===b.dataset.pitch);if(l){try{await navigator.clipboard.writeText(fill(pitchFor(l),l));toast('Pitch for '+l.title+' copied')}catch(x){toast('Copy blocked')}}return}
+ if(b.id==='unskip'){skipped=[];saveSkip();renderToday();return}
+ if(b.dataset.copy!=null){try{await navigator.clipboard.writeText(fill(+b.dataset.copy));toast('Copied')}catch(x){toast('Copy blocked: select the text instead')}return}
+ if(b.dataset.skip){skipped.push(b.dataset.skip);saveSkip();render();return}
+ if(b.dataset.done){const l=leads.find(x=>x.id===b.dataset.done);if(l)patch(l.id,{status:'Contacted',next:addDays(3),log:[...(l.log||[]),{d:today,t:'Contacted from daily picks'}]},'Marked contacted, follow-up in 3 days');return}
+ if(b.dataset.open)openLead(b.dataset.open);
+});
+$('rows').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.open)openLead(e.target.dataset.open)});
+
+$('addf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const id='L'+Date.now().toString(36);
+ const d={title:$('a_title').value.trim(),kind:$('a_kind').value,city:$('a_city').value,area:$('a_area').value.trim(),priority:+$('a_pri').value,trigger:$('a_trigger').value.trim(),size:$('a_size').value.trim(),date:$('a_date').value.trim(),route:$('a_route').value.trim(),contact:$('a_contact').value.trim(),url:$('a_url').value.trim(),visit:$('a_visit').checked,notes:$('a_notes').value.trim(),status:'New',added:today,log:[]};
+ try{await addLead(id,d);e.target.reset();$('a_visit').checked=true;$('addMsg').textContent='Saved. It is now in the list and the daily picks.'}catch(x){$('addMsg').textContent='Could not save: '+(x.message||x)}
+});
+
+/* Backup and restore (local mode) */
+const backupText=()=>JSON.stringify({app:'crystalarch-leads',saved:today,signature:SIG,leads},null,1);
+function restore(txt){
+ try{
+  const o=JSON.parse(txt),arr=Array.isArray(o)?o:o.leads;
+  if(!Array.isArray(arr)||!arr.every(l=>l&&typeof l.id==='string'&&typeof l.title==='string'))throw new Error('not a lead backup');
+  leads=arr.map(l=>({...l}));saveLocal();
+  if(typeof o.signature==='string'&&o.signature){SIG=o.signature;$('sig').value=SIG;ls.set(SK,SIG);drawPitches()}
+  render();$('bkMsg').textContent=`Restored ${leads.length} leads.`;
+ }catch(x){$('bkMsg').textContent='That is not a valid backup: '+x.message}
+}
+$('bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backupText());toast('Backup copied. Paste it into WhatsApp or email to keep it.')}catch(x){$('bkText').value=backupText();$('bkText').select();toast('Copy blocked: the backup is in the box below, copy it from there')}});
+$('bkDown').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='crystal-arch-leads-'+today+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch(x){toast('Download not allowed here; use Copy backup')}});
+$('bkFile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)restore(await f.text());e.target.value=''});
+$('bkLoad').addEventListener('click',()=>{const t=$('bkText').value.trim();if(t)restore(t)});
+
+$('csv').addEventListener('click',async()=>{
+ const cols=['title','kind','city','area','trigger','verify','size','date','route','contact','priority','status','next','notes','url'];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const txt=[cols.join(','),...filtered().map(l=>cols.map(c=>q(l[c])).join(','))].join('\n');
+ try{await navigator.clipboard.writeText(txt);toast('CSV copied, paste into Excel or Sheets')}catch(x){toast('Copy blocked')}
+});
+addEventListener('claude:export',e=>e.detail.setRows('#tbl',filtered().map(l=>({Lead:l.title,Type:l.kind,City:l.city,Area:l.area,'Why now':l.trigger,Verify:l.verify||'',Size:l.size||'',When:l.date||'',Approach:l.route||'',Contact:l.contact||'',Priority:String(l.priority),Status:l.status||'New',Next:l.next||'',Notes:l.notes||'',Source:l.url||''}))));
+
+function nav(){const h=location.hash.slice(1);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h))}
+addEventListener('hashchange',nav);nav();
+
+/* Start: with Claude signed in, use the shared database; otherwise run on the built-in list. */
+if(!window.claude?.use){startLocal()}
+else{
+ const timer=setTimeout(()=>{if(!loaded)startLocal()},6000);
+ (async()=>{
+  try{db=await window.claude.use('db')}catch(e){db=null}
+  if(db){clearTimeout(timer);startDb()}
+  else{clearTimeout(timer);startLocal()}
+ })();
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#addf input,#addf textarea,#addf select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
