@@ -100,7 +100,6 @@ dialog .in{padding:22px}
     <div class="hot"><b id="fDue">–</b>follow-ups due</div>
     <div><b id="fNew">–</b>untouched leads</div>
     <div><b id="fRun">–</b>in today's list</div>
-    <div><b id="fWon">–</b>won</div>
    </div>
   </div>
   <div class="today" id="today"><div class="empty">Loading leads…</div></div>
@@ -304,7 +303,6 @@ function renderFigs(){
  $('fDue').textContent=open.filter(due).length;
  $('fNew').textContent=nw.length;
  $('fRun').textContent=picks().length;
- $('fWon').textContent=leads.filter(l=>l.status==='Won').length;
 }
 function filtered(){
  const q=$('q').value.trim().toLowerCase(),c=$('fCity').value,k=$('fKind').value,s=$('fStat').value;
